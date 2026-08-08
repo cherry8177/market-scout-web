@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Evidence-backed paper prediction markets discovered by Market Scout.">
+  <meta name="theme-color" content="#0b1f33">
+  <title>Market Scout — Paper Prediction Markets</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#markets">Skip to markets</a>
+
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Market Scout home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" role="img">
+          <path d="M7 27V15.5l6.8 4.1 6.1-10.4L29 14v13H7Z" fill="currentColor" opacity=".28"/>
+          <path d="m7 25 7-8 5 3 10-11M24 9h5v5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span>Market Scout</span>
+    </a>
+    <nav aria-label="Primary navigation">
+      <a href="#markets">Markets</a>
+      <a href="#calibration">Calibration</a>
+      <a href="https://github.com/cherry8177/market-scout-web" target="_blank" rel="noreferrer">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Evidence-backed paper markets</p>
+        <h1 id="hero-title">Turn today’s public signals into tomorrow’s <em>clear questions.</em></h1>
+        <p class="hero-lede">Every market starts with public interest, survives an adversarial rules review, and resolves from named non-Reddit evidence.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#markets">Explore markets</a>
+          <a class="button button-secondary" href="#method">How it works</a>
+        </div>
+      </div>
+      <div class="hero-panel" aria-label="Market summary">
+        <div class="hero-panel-top">
+          <span>Scout snapshot</span>
+          <span id="data-mode" class="mode-badge">Loading</span>
+        </div>
+        <div id="hero-stats" class="hero-stats" aria-live="polite">
+          <div><strong>—</strong><span>Markets</span></div>
+          <div><strong>—</strong><span>Forecasted</span></div>
+          <div><strong>—</strong><span>Resolved</span></div>
+        </div>
+        <div class="hero-meter">
+          <div class="hero-meter-label"><span>Resolution coverage</span><strong id="coverage-value">—</strong></div>
+          <div class="meter-track" aria-hidden="true"><span id="coverage-meter"></span></div>
+        </div>
+        <p id="last-updated" class="last-updated">Loading the latest public dataset…</p>
+      </div>
+    </section>
+
+    <section id="markets" class="markets-section" aria-labelledby="markets-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Market board</p>
+          <h2 id="markets-title">Questions worth tracking</h2>
+        </div>
+        <p id="result-count" class="result-count" aria-live="polite">Loading markets…</p>
+      </div>
+
+      <div class="filters" aria-label="Market filters">
+        <label class="search-field">
+          <span class="sr-only">Search markets</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.8"/><path d="m16 16 4 4"/></svg>
+          <input id="market-search" type="search" placeholder="Search questions, topics, or evidence" autocomplete="off">
+        </label>
+
+        <label class="select-field">
+          <span>Topic</span>
+          <select id="topic-filter">
+            <option value="all">All topics</option>
+          </select>
+        </label>
+
+        <label class="select-field">
+          <span>Sort</span>
+          <select id="sort-filter">
+            <option value="closing">Closing soon</option>
+            <option value="probability-high">Highest Yes</option>
+            <option value="probability-low">Lowest Yes</option>
+            <option value="newest">Newest forecast</option>
+          </select>
+        </label>
+
+        <div id="status-filter" class="status-filter" role="group" aria-label="Filter by status">
+          <button type="button" data-status="all" aria-pressed="true">All</button>
+          <button type="button" data-status="open" aria-pressed="false">Open</button>
+          <button type="button" data-status="resolved" aria-pressed="false">Resolved</button>
+        </div>
+      </div>
+
+      <div id="market-grid" class="market-grid" aria-live="polite" aria-busy="true"></div>
+      <div id="market-empty" class="empty-state" hidden>
+        <span aria-hidden="true">⌕</span>
+        <h3>No markets match those filters</h3>
+        <p>Try a broader search or choose a different topic.</p>
+        <button id="clear-filters" class="button button-dark" type="button">Clear filters</button>
+      </div>
+    </section>
+
+    <section id="calibration" class="calibration-section" aria-labelledby="calibration-title">
+      <div class="section-heading calibration-heading">
+        <div>
+          <p class="eyebrow">Forecast performance</p>
+          <h2 id="calibration-title">Are the probabilities calibrated?</h2>
+        </div>
+        <p>When markets labeled 70% resolve Yes about 70% of the time, forecasts are calibrated.</p>
+      </div>
+      <div class="calibration-layout">
+        <article class="score-card">
+          <p class="score-label">Mean Brier score</p>
+          <strong id="brier-score">—</strong>
+          <p id="brier-description">Waiting for scored markets.</p>
+          <div class="score-scale" aria-hidden="true"><span id="brier-marker"></span></div>
+          <div class="score-scale-labels"><span>0 perfect</span><span>0.25 baseline</span><span>1 worst</span></div>
+          <dl class="score-meta">
+            <div><dt>Scored</dt><dd id="scored-markets">—</dd></div>
+            <div><dt>Coverage</dt><dd id="forecast-coverage">—</dd></div>
+          </dl>
+        </article>
+        <article class="chart-card">
+          <div class="chart-card-heading">
+            <div>
+              <h3>Forecast vs. outcomes</h3>
+              <p>Each point represents a populated probability range.</p>
+            </div>
+            <div class="chart-legend"><span><i class="legend-forecast"></i>Forecast</span><span><i class="legend-perfect"></i>Perfect line</span></div>
+          </div>
+          <div id="calibration-chart" class="calibration-chart"></div>
+          <div id="calibration-empty" class="chart-empty" hidden>Calibration appears after resolved Yes/No markets have pre-close forecasts.</div>
+        </article>
+      </div>
+    </section>
+
+    <section id="method" class="method-section" aria-labelledby="method-title">
+      <div>
+        <p class="eyebrow">From signal to settlement</p>
+        <h2 id="method-title">A public question with an audit trail.</h2>
+      </div>
+      <ol class="method-steps">
+        <li><span>01</span><div><strong>Discover</strong><p>Find fresh public conversations with broad interest and a concrete future event.</p></div></li>
+        <li><span>02</span><div><strong>Challenge</strong><p>Verify external evidence, draft exact rules, and attack ambiguous interpretations.</p></div></li>
+        <li><span>03</span><div><strong>Forecast</strong><p>Record evidence-backed probabilities before close without rewriting history.</p></div></li>
+        <li><span>04</span><div><strong>Resolve</strong><p>Apply the written rules to authoritative evidence and score the final forecast.</p></div></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <a class="brand footer-brand" href="./"><span class="brand-mark" aria-hidden="true">↗</span><span>Market Scout</span></a>
+      <p id="site-disclaimer">Paper forecasting only. No real money or user accounts.</p>
+    </div>
+    <p>Built from a sanitized, read-only export. <a href="https://github.com/cherry8177/market-scout-web" target="_blank" rel="noreferrer">View source</a>.</p>
+  </footer>
+
+  <template id="market-card-template">
+    <article class="market-card">
+      <div class="market-card-top">
+        <span class="topic-chip"></span>
+        <span class="status-chip"></span>
+      </div>
+      <h3 class="market-question"></h3>
+      <p class="market-background"></p>
+      <div class="probability-block">
+        <div class="probability-ring" role="img"><span></span></div>
+        <div class="probability-copy">
+          <span class="probability-label">Current probability</span>
+          <strong class="probability-value"></strong>
+          <span class="probability-time"></span>
+        </div>
+        <div class="sparkline" aria-hidden="true"></div>
+      </div>
+      <div class="market-meta"></div>
+      <details class="market-details">
+        <summary>Evidence &amp; resolution details <span aria-hidden="true">+</span></summary>
+        <div class="details-body">
+          <section class="detail-section forecast-detail">
+            <h4>Forecast reasoning</h4>
+            <p class="forecast-rationale"></p>
+            <div class="factor-columns">
+              <div><strong>For Yes</strong><ul class="yes-factors"></ul></div>
+              <div><strong>For No</strong><ul class="no-factors"></ul></div>
+            </div>
+            <p class="uncertainty-note"></p>
+          </section>
+          <section class="detail-section">
+            <h4>Evidence</h4>
+            <div class="evidence-list"></div>
+          </section>
+          <section class="detail-section">
+            <h4>Resolution contract</h4>
+            <dl class="rules-list">
+              <div><dt>Yes</dt><dd class="yes-rule"></dd></div>
+              <div><dt>No</dt><dd class="no-rule"></dd></div>
+              <div><dt>Cancellation</dt><dd class="cancellation-rule"></dd></div>
+            </dl>
+            <ul class="edge-cases"></ul>
+          </section>
+          <section class="detail-section outcome-detail">
+            <h4>Outcome</h4>
+            <div class="outcome-content"></div>
+          </section>
+        </div>
+      </details>
+    </article>
+  </template>
+</body>
+</html>
