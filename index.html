@@ -24,6 +24,7 @@
     </a>
     <nav aria-label="Primary navigation">
       <a href="#markets">Markets</a>
+      <a href="#trace">Evaluation trace</a>
       <a href="#calibration">Calibration</a>
       <a href="https://github.com/cherry8177/market-scout-web" target="_blank" rel="noreferrer">GitHub</a>
     </nav>
@@ -105,6 +106,23 @@
         <p>Try a broader search or choose a different topic.</p>
         <button id="clear-filters" class="button button-dark" type="button">Clear filters</button>
       </div>
+    </section>
+
+    <section id="trace" class="trace-section" aria-labelledby="trace-title">
+      <div class="section-heading trace-heading">
+        <div>
+          <p class="eyebrow">Decision audit</p>
+          <h2 id="trace-title">Every seed leaves a trace</h2>
+        </div>
+        <p>See which Reddit signals were accepted, rejected, or quarantined—and the evaluation that produced each decision.</p>
+      </div>
+      <div id="trace-stats" class="trace-stats" aria-live="polite">
+        <div><span>Seeds screened</span><strong data-trace-stat="seeds">—</strong></div>
+        <div><span>Accepted</span><strong data-trace-stat="accepted">—</strong></div>
+        <div><span>Rejected</span><strong data-trace-stat="rejected">—</strong></div>
+        <div><span>Quarantined</span><strong data-trace-stat="quarantined">—</strong></div>
+      </div>
+      <div id="trace-list" class="trace-list"></div>
     </section>
 
     <section id="calibration" class="calibration-section" aria-labelledby="calibration-title">
@@ -192,6 +210,11 @@
               <div><strong>For No</strong><ul class="no-factors"></ul></div>
             </div>
             <p class="uncertainty-note"></p>
+          </section>
+          <section class="detail-section reddit-detail">
+            <h4>Reddit discovery source</h4>
+            <p class="source-boundary">The original discussion is an attention signal, not resolution evidence.</p>
+            <div class="reddit-source-list"></div>
           </section>
           <section class="detail-section">
             <h4>Evidence</h4>

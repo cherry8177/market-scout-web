@@ -1,242 +1,306 @@
 {
-  "schema_version": 1,
-  "generated_at": "2026-08-08T17:00:00+00:00",
-  "site": {
-    "name": "Market Scout",
-    "mode": "demo",
-    "disclaimer": "Fictional demo markets for personal, non-commercial paper forecasting only. No real money, accounts, or user data are collected."
+  "calibration": {
+    "bins": [
+      {
+        "count": 0,
+        "label": "0%\u201320%",
+        "mean_probability_yes": null,
+        "observed_yes_rate": null
+      },
+      {
+        "count": 0,
+        "label": "20%\u201340%",
+        "mean_probability_yes": null,
+        "observed_yes_rate": null
+      },
+      {
+        "count": 0,
+        "label": "40%\u201360%",
+        "mean_probability_yes": null,
+        "observed_yes_rate": null
+      },
+      {
+        "count": 0,
+        "label": "60%\u201380%",
+        "mean_probability_yes": null,
+        "observed_yes_rate": null
+      },
+      {
+        "count": 0,
+        "label": "80%\u2013100%",
+        "mean_probability_yes": null,
+        "observed_yes_rate": null
+      }
+    ],
+    "forecast_coverage": 0.0,
+    "mean_brier_score": null,
+    "resolved_binary_markets": 0,
+    "scored_markets": 0
   },
-  "summary": {
-    "markets": 4,
-    "open": 2,
-    "resolved": 2,
-    "forecasted": 4,
-    "topics": 4,
-    "scored": 2,
-    "mean_brier_score": 0.0951
+  "evaluation_trace": {
+    "records": [
+      {
+        "decision_stage": "seed_screen",
+        "disposition": "rejected",
+        "engagement": {
+          "max_upvotes": 284,
+          "thread_count": 1,
+          "total_comments": 0
+        },
+        "evaluated_at": "2026-08-08T20:57:08.376187+00:00",
+        "failure_codes": [
+          "NO_FORECASTABLE_EVENT",
+          "AMBIGUOUS_RULE"
+        ],
+        "final_evaluation": null,
+        "id": "d35a8c026f8652b5",
+        "market_question": null,
+        "reddit_threads": [
+          {
+            "subreddit": "politics",
+            "url": "https://www.reddit.com/r/politics/comments/1vhgsip/trump_signs_executive_orders_that_target/"
+          }
+        ],
+        "seed_evaluation": {
+          "event_thesis": "A newly signed executive order is likely to produce litigation.",
+          "forecastable_event": "",
+          "hard_fail_codes": [
+            "NO_FORECASTABLE_EVENT",
+            "AMBIGUOUS_RULE"
+          ],
+          "promoted": false,
+          "rationale": "The thread is fresh and important, but no specific docket, court, or deadline for the next decision was verified.",
+          "scores": {
+            "cross_community_breadth": 2,
+            "forecastable_next_event": 5,
+            "freshness": 9,
+            "novelty": 2,
+            "passion_and_disagreement": 9,
+            "public_relevance": 15,
+            "reddit_velocity": 8,
+            "resolution_source_availability": 5
+          },
+          "total": 55
+        }
+      },
+      {
+        "decision_stage": "seed_screen",
+        "disposition": "rejected",
+        "engagement": {
+          "max_upvotes": 5742,
+          "thread_count": 1,
+          "total_comments": 0
+        },
+        "evaluated_at": "2026-08-08T20:57:08.374442+00:00",
+        "failure_codes": [
+          "OUTCOME_ALREADY_KNOWN",
+          "NO_FORECASTABLE_EVENT"
+        ],
+        "final_evaluation": null,
+        "id": "90b2fb2290af8bbd",
+        "market_question": null,
+        "reddit_threads": [
+          {
+            "subreddit": "politics",
+            "url": "https://www.reddit.com/r/politics/comments/1vewn1g/supreme_court_deals_trump_final_humiliation_after/"
+          }
+        ],
+        "seed_evaluation": {
+          "event_thesis": "The thread reports a missed legal deadline and the resulting court action.",
+          "forecastable_event": "",
+          "hard_fail_codes": [
+            "OUTCOME_ALREADY_KNOWN",
+            "NO_FORECASTABLE_EVENT"
+          ],
+          "promoted": false,
+          "rationale": "The headline's core outcome had already occurred and the search result did not identify a separate dated future event.",
+          "scores": {
+            "cross_community_breadth": 2,
+            "forecastable_next_event": 2,
+            "freshness": 7,
+            "novelty": 2,
+            "passion_and_disagreement": 8,
+            "public_relevance": 14,
+            "reddit_velocity": 15,
+            "resolution_source_availability": 3
+          },
+          "total": 53
+        }
+      },
+      {
+        "decision_stage": "market_review",
+        "disposition": "accepted",
+        "engagement": {
+          "max_upvotes": 1846,
+          "thread_count": 1,
+          "total_comments": 0
+        },
+        "evaluated_at": "2026-08-08T20:57:08.372381+00:00",
+        "failure_codes": [],
+        "final_evaluation": {
+          "confidence": 0.92,
+          "decision": "pass",
+          "rationale": "The question survived source, timing, ambiguity, cancellation, and manipulation review. Two reasonable interpretations of a shutdown were collapsed into the named OMB/OPM operational criterion.",
+          "reason_codes": [],
+          "revision_count": 0,
+          "scores": {
+            "evidence_strength": 10,
+            "general_audience_appeal": 19,
+            "genuine_uncertainty": 12,
+            "manipulation_resistance": 9,
+            "novelty": 3,
+            "objective_resolvability": 29,
+            "timeliness": 8
+          },
+          "total": 90
+        },
+        "id": "66f5df19118c7b57",
+        "market_question": "Will the United States avoid a federal government shutdown on October 1, 2026?",
+        "reddit_threads": [
+          {
+            "subreddit": "politics",
+            "url": "https://www.reddit.com/r/politics/comments/1vcozva/democrats_want_to_avoid_an_election_season/"
+          }
+        ],
+        "seed_evaluation": {
+          "event_thesis": "Congress must enact funding before the new fiscal year or at least part of the federal government will begin shutdown operations.",
+          "forecastable_event": "The United States reaches October 1, 2026 without a federal shutdown caused by a lapse in appropriations.",
+          "hard_fail_codes": [],
+          "promoted": true,
+          "rationale": "The thread showed substantial public attention, while current official and independent reporting identifies a concrete September 30 funding deadline and unfinished House action.",
+          "scores": {
+            "cross_community_breadth": 2,
+            "forecastable_next_event": 20,
+            "freshness": 5,
+            "novelty": 3,
+            "passion_and_disagreement": 8,
+            "public_relevance": 15,
+            "reddit_velocity": 12,
+            "resolution_source_availability": 15
+          },
+          "total": 80
+        }
+      }
+    ],
+    "summary": {
+      "accepted": 1,
+      "in_review": 0,
+      "quarantined": 0,
+      "rejected": 2,
+      "seeds": 3
+    }
   },
-  "topics": [
-    "Entertainment",
-    "Politics & policy",
-    "Science",
-    "Technology"
-  ],
+  "generated_at": "2026-08-08T21:04:37.324568+00:00",
   "markets": [
     {
-      "id": "demo-alpha-transit",
-      "question": "Will fictional Alpha City approve the River Line transit plan by October 31, 2026?",
-      "topic": "Politics & policy",
-      "status": "open",
-      "communities": ["local policy", "public transit"],
-      "background": "The fictional city council has scheduled a final vote after the planning committee advanced a revised funding package.",
-      "audience_case": "The decision would affect a large public works project and has a clear, dated vote.",
-      "close_time": "2026-10-31T23:59:59+00:00",
-      "resolution_time": "2026-11-07T23:59:59+00:00",
-      "timezone": "UTC",
-      "quality_score": 91,
-      "rules": {
-        "yes": "Resolves Yes if Alpha City publishes an adopted ordinance approving the River Line plan on or before October 31, 2026.",
-        "no": "Resolves No if the deadline passes without an adopted approval ordinance, or if the council formally rejects the plan.",
-        "edge_cases": [
-          "A committee recommendation alone does not count.",
-          "An approval contingent only on routine administrative implementation counts as Yes."
-        ],
-        "cancellation": "Void only if Alpha City permanently stops publishing council decisions before the evidence window closes."
-      },
+      "audience_case": "A federal shutdown affects public services, employees, contractors, markets, and election-season politics, giving the outcome broad public relevance.",
+      "background": "Congress is considering short-term funding measures before fiscal year 2027 begins, and the Senate has passed a measure that still requires House approval and a presidential signature.",
+      "brier_score": null,
+      "close_time": "2026-09-30T20:00:00-04:00",
+      "communities": [
+        "politics"
+      ],
       "evidence": [
         {
-          "url": "https://example.com/alpha-city/council-calendar",
-          "publisher": "Alpha City Clerk (fictional)",
-          "source_type": "official calendar",
-          "claim": "A final River Line vote is scheduled for October 22.",
-          "observed_at": "2026-08-08T14:00:00+00:00",
-          "is_primary": true
+          "claim": "OMB publishes official status-of-agency-operations memoranda when appropriations lapse and agencies must begin orderly shutdown.",
+          "is_primary": true,
+          "observed_at": "2026-08-08T20:45:00+00:00",
+          "publisher": "Office of Management and Budget",
+          "source_type": "official memoranda index",
+          "url": "https://www.whitehouse.gov/omb/information-resources/guidance/memoranda/"
         },
         {
-          "url": "https://example.com/alpha-city/committee-report",
-          "publisher": "Alpha Planning Committee (fictional)",
-          "source_type": "committee report",
-          "claim": "The revised proposal advanced by a 6–3 committee vote.",
-          "observed_at": "2026-08-07T18:30:00+00:00",
-          "is_primary": false
+          "claim": "The committee identifies September 30 as the funding deadline and says the House introduced a continuing resolution extending funding into December.",
+          "is_primary": true,
+          "observed_at": "2026-08-08T20:48:00+00:00",
+          "publisher": "U.S. House Committee on Appropriations",
+          "source_type": "official committee announcement",
+          "url": "https://appropriations.house.gov/news/press-releases/committee-takes-proactive-step-prevent-partisan-shutdown-protect-full-year"
+        },
+        {
+          "claim": "OPM states that a shutdown furlough occurs when appropriations lapse at the start of a fiscal year or when a continuing resolution expires.",
+          "is_primary": true,
+          "observed_at": "2026-08-08T20:51:00+00:00",
+          "publisher": "U.S. Office of Personnel Management",
+          "source_type": "official shutdown furlough guidance",
+          "url": "https://www.opm.gov/policy-data-oversight/pay-leave/furlough-guidance/"
+        },
+        {
+          "claim": "The Senate approved a stopgap measure 90-6 on August 8; the House must act after its recess before the measure can be signed.",
+          "is_primary": false,
+          "observed_at": "2026-08-08T20:55:00+00:00",
+          "publisher": "Associated Press",
+          "source_type": "independent reporting",
+          "url": "https://apnews.com/article/government-funding-shutdown-cr-a50b86875105a299498b846184a3736d"
         }
       ],
       "forecast_history": [
-        {"probability_yes": 0.51, "observed_at": "2026-08-05T16:00:00+00:00"},
-        {"probability_yes": 0.57, "observed_at": "2026-08-06T16:00:00+00:00"},
-        {"probability_yes": 0.59, "observed_at": "2026-08-07T16:00:00+00:00"},
-        {"probability_yes": 0.62, "observed_at": "2026-08-08T16:00:00+00:00"}
+        {
+          "observed_at": "2026-08-08T20:45:00+00:00",
+          "probability_yes": 0.93
+        }
       ],
+      "id": "66f5df19118c7b57",
       "latest_forecast": {
-        "probability_yes": 0.62,
-        "observed_at": "2026-08-08T16:00:00+00:00",
-        "rationale": "Committee passage and a scheduled vote favor approval, but the narrow funding compromise could still lose votes before the full council meets.",
-        "uncertainty_note": "The forecast is most sensitive to whether two undecided council members publicly commit before the vote.",
-        "source_urls": ["https://example.com/alpha-city/committee-report"],
-        "factors_for_yes": ["The proposal cleared its main committee.", "A dated full-council vote is on the calendar."],
-        "factors_for_no": ["Funding remains disputed.", "The committee margin leaves little room for defections."]
-      },
-      "outcome": null,
-      "brier_score": null
-    },
-    {
-      "id": "demo-orion-comet",
-      "question": "Will the fictional Orion Survey publish a confirmed new comet discovery by December 15, 2026?",
-      "topic": "Science",
-      "status": "monitoring",
-      "communities": ["astronomy", "science"],
-      "background": "A fictional sky survey reported an unusual moving object and is collecting follow-up observations before classification.",
-      "audience_case": "Comet discoveries are easy to understand, time-bound, and settled by a named scientific record.",
-      "close_time": "2026-12-15T23:59:59+00:00",
-      "resolution_time": "2026-12-22T23:59:59+00:00",
-      "timezone": "UTC",
-      "quality_score": 88,
-      "rules": {
-        "yes": "Resolves Yes if the fictional Minor Object Registry lists the candidate as a newly discovered comet credited to the Orion Survey by the deadline.",
-        "no": "Resolves No if no qualifying registry entry is published by the deadline or the object is classified as an asteroid or known object.",
-        "edge_cases": [
-          "A provisional registry designation counts if it explicitly classifies the object as a comet.",
-          "An independent discovery without Orion Survey credit does not count."
+        "factors_for_no": [
+          "The House still must act on the Senate measure or pass a reconciled alternative.",
+          "Policy riders or changes during the congressional recess could delay final enactment."
         ],
-        "cancellation": "Void if the registry becomes unavailable for the full seven-day resolution window."
-      },
-      "evidence": [
-        {
-          "url": "https://example.com/orion-survey/follow-up-notice",
-          "publisher": "Orion Survey (fictional)",
-          "source_type": "research notice",
-          "claim": "Follow-up observations are underway for a candidate moving object.",
-          "observed_at": "2026-08-08T09:00:00+00:00",
-          "is_primary": true
-        }
-      ],
-      "forecast_history": [
-        {"probability_yes": 0.46, "observed_at": "2026-08-06T12:00:00+00:00"},
-        {"probability_yes": 0.44, "observed_at": "2026-08-07T12:00:00+00:00"},
-        {"probability_yes": 0.41, "observed_at": "2026-08-08T12:00:00+00:00"}
-      ],
-      "latest_forecast": {
-        "probability_yes": 0.41,
-        "observed_at": "2026-08-08T12:00:00+00:00",
-        "rationale": "The survey has a credible candidate, but most unusual detections fail to become confirmed new comets after follow-up.",
-        "uncertainty_note": "A second observing team confirming a coma would move the probability sharply upward.",
-        "source_urls": ["https://example.com/orion-survey/follow-up-notice"],
-        "factors_for_yes": ["The object shows non-standard motion.", "The survey has requested follow-up observations."],
-        "factors_for_no": ["No cometary activity has been confirmed.", "Known-object matching is incomplete."]
+        "factors_for_yes": [
+          "The Senate passed a stopgap measure 90-6, demonstrating broad bipartisan support.",
+          "The House has already advanced its own early stopgap proposal and has time to reconcile the versions before September 30."
+        ],
+        "observed_at": "2026-08-08T20:45:00+00:00",
+        "probability_yes": 0.93,
+        "rationale": "Broad bipartisan Senate passage and existing House action make a shutdown unlikely, but required House and presidential steps remain incomplete.",
+        "source_urls": [
+          "https://apnews.com/article/government-funding-shutdown-cr-a50b86875105a299498b846184a3736d",
+          "https://appropriations.house.gov/news/press-releases/committee-takes-proactive-step-prevent-partisan-shutdown-protect-full-year"
+        ],
+        "uncertainty_note": "The exact legislative vehicle and House amendment path remain unsettled; a narrow House margin leaves some procedural risk."
       },
       "outcome": null,
-      "brier_score": null
-    },
-    {
-      "id": "demo-northstar-device",
-      "question": "Did fictional Northstar Labs ship its Pocket One device by June 30, 2026?",
-      "topic": "Technology",
-      "status": "resolved",
-      "communities": ["consumer technology", "hardware"],
-      "background": "The fictional hardware maker promised first customer deliveries during the second quarter after two prior delays.",
-      "audience_case": "A widely followed product launch had a concrete shipment criterion and a short evidence window.",
-      "close_time": "2026-06-30T23:59:59+00:00",
-      "resolution_time": "2026-07-07T23:59:59+00:00",
-      "timezone": "UTC",
-      "quality_score": 93,
-      "rules": {
-        "yes": "Resolves Yes if Northstar Labs provides carrier-confirmed shipment evidence for at least one ordinary customer order by June 30, 2026.",
-        "no": "Resolves No if no qualifying customer shipment occurs by the deadline.",
-        "edge_cases": ["Review units and employee deliveries do not count.", "A shipping label without carrier acceptance does not count."],
-        "cancellation": "Void only if the company ceases operations and no trustworthy shipment evidence can be obtained."
-      },
-      "evidence": [
+      "quality_score": 90,
+      "question": "Will the United States avoid a federal government shutdown on October 1, 2026?",
+      "reddit_threads": [
         {
-          "url": "https://example.com/northstar/pocket-one-status",
-          "publisher": "Northstar Labs (fictional)",
-          "source_type": "official status page",
-          "claim": "Customer shipments began on June 27.",
-          "observed_at": "2026-06-28T13:00:00+00:00",
-          "is_primary": true
+          "subreddit": "politics",
+          "url": "https://www.reddit.com/r/politics/comments/1vcozva/democrats_want_to_avoid_an_election_season/"
         }
       ],
-      "forecast_history": [
-        {"probability_yes": 0.55, "observed_at": "2026-06-12T15:00:00+00:00"},
-        {"probability_yes": 0.66, "observed_at": "2026-06-20T15:00:00+00:00"},
-        {"probability_yes": 0.74, "observed_at": "2026-06-27T15:00:00+00:00"}
-      ],
-      "latest_forecast": {
-        "probability_yes": 0.74,
-        "observed_at": "2026-06-27T15:00:00+00:00",
-        "rationale": "Warehouse photos and a carrier integration update made a small pre-deadline shipment more likely than not.",
-        "uncertainty_note": "The market required carrier acceptance, not only a manufacturer announcement.",
-        "source_urls": ["https://example.com/northstar/pocket-one-status"],
-        "factors_for_yes": ["Inventory reached the fulfillment partner.", "Carrier tracking was enabled."],
-        "factors_for_no": ["The launch had already slipped twice.", "Only a few days remained before close."]
-      },
-      "outcome": {
-        "value": "yes",
-        "source_url": "https://example.com/northstar/pocket-one-status",
-        "resolved_at": "2026-06-28T16:00:00+00:00"
-      },
-      "brier_score": 0.0676
-    },
-    {
-      "id": "demo-sundial-finale",
-      "question": "Would the fictional series Sundial finale exceed 10 million domestic streams in its first seven days?",
-      "topic": "Entertainment",
-      "status": "resolved",
-      "communities": ["television", "streaming"],
-      "background": "The fictional drama ended after a highly discussed final season, with its platform promising a public viewing report.",
-      "audience_case": "The finale drew broad interest and had a single public metric with a fixed measurement period.",
-      "close_time": "2026-07-10T23:59:59+00:00",
-      "resolution_time": "2026-07-20T23:59:59+00:00",
-      "timezone": "UTC",
-      "quality_score": 86,
+      "resolution_time": "2026-10-02T17:00:00-04:00",
       "rules": {
-        "yes": "Resolves Yes if the platform's first-seven-day report lists more than 10 million completed domestic streams for the finale.",
-        "no": "Resolves No if the published figure is 10 million or lower.",
-        "edge_cases": ["Exactly 10 million resolves No.", "Global streams and partial views do not count."],
-        "cancellation": "Void if the platform does not publish the specified metric by July 20, 2026."
+        "cancellation": "Resolves Void only if OMB and OPM records remain unavailable through the resolution time and no listed official fallback source can determine whether shutdown operations began.",
+        "edge_cases": [
+          "A partial shutdown affecting even one agency because of an appropriations lapse counts as No.",
+          "Preparatory planning without an OMB direction to begin orderly shutdown does not count as a shutdown.",
+          "An administrative furlough unrelated to a lapse in appropriations does not count.",
+          "A later correction published by OMB or OPM before the resolution time controls."
+        ],
+        "no": "Resolves No if OMB directs, or OPM records, that one or more federal agencies began orderly shutdown operations because of a lapse in appropriations at any time from 12:00 AM through 11:59 PM America/New_York on October 1, 2026.",
+        "yes": "Resolves Yes if neither OMB nor OPM records that one or more federal agencies began orderly shutdown operations because of a lapse in appropriations at any time from 12:00 AM through 11:59 PM America/New_York on October 1, 2026."
       },
-      "evidence": [
-        {
-          "url": "https://example.com/sundial/weekly-viewing-report",
-          "publisher": "Sundial Stream (fictional)",
-          "source_type": "official viewing report",
-          "claim": "The finale recorded 8.7 million qualifying domestic streams.",
-          "observed_at": "2026-07-17T17:00:00+00:00",
-          "is_primary": true
-        }
-      ],
-      "forecast_history": [
-        {"probability_yes": 0.48, "observed_at": "2026-07-02T14:00:00+00:00"},
-        {"probability_yes": 0.39, "observed_at": "2026-07-07T14:00:00+00:00"},
-        {"probability_yes": 0.35, "observed_at": "2026-07-10T14:00:00+00:00"}
-      ],
-      "latest_forecast": {
-        "probability_yes": 0.35,
-        "observed_at": "2026-07-10T14:00:00+00:00",
-        "rationale": "Final-season viewership was strong but the threshold required an unusually large jump over the previous weekly high.",
-        "uncertainty_note": "A coordinated rewatch campaign was the largest source of upside uncertainty.",
-        "source_urls": ["https://example.com/sundial/weekly-viewing-report"],
-        "factors_for_yes": ["The finale dominated entertainment discussion.", "The platform promoted a live aftershow."],
-        "factors_for_no": ["Earlier episodes remained below the threshold.", "Only completed domestic streams qualified."]
-      },
-      "outcome": {
-        "value": "no",
-        "source_url": "https://example.com/sundial/weekly-viewing-report",
-        "resolved_at": "2026-07-17T18:00:00+00:00"
-      },
-      "brier_score": 0.1225
+      "status": "open",
+      "timezone": "America/New_York",
+      "topic": "Politics & policy"
     }
   ],
-  "calibration": {
-    "resolved_binary_markets": 2,
-    "scored_markets": 2,
-    "forecast_coverage": 1.0,
-    "mean_brier_score": 0.0951,
-    "bins": [
-      {"label": "0%–20%", "count": 0, "mean_probability_yes": null, "observed_yes_rate": null},
-      {"label": "20%–40%", "count": 1, "mean_probability_yes": 0.35, "observed_yes_rate": 0.0},
-      {"label": "40%–60%", "count": 0, "mean_probability_yes": null, "observed_yes_rate": null},
-      {"label": "60%–80%", "count": 1, "mean_probability_yes": 0.74, "observed_yes_rate": 1.0},
-      {"label": "80%–100%", "count": 0, "mean_probability_yes": null, "observed_yes_rate": null}
-    ]
-  }
+  "schema_version": 1,
+  "site": {
+    "disclaimer": "For personal, non-commercial paper forecasting only. No real money, accounts, or user data are collected.",
+    "mode": "paper",
+    "name": "Market Scout"
+  },
+  "summary": {
+    "forecasted": 1,
+    "markets": 1,
+    "mean_brier_score": null,
+    "open": 1,
+    "resolved": 0,
+    "scored": 0,
+    "topics": 1
+  },
+  "topics": [
+    "Politics & policy"
+  ]
 }

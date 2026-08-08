@@ -20,6 +20,8 @@ const nodes = {
   status: document.querySelector("#status-filter"),
   clear: document.querySelector("#clear-filters"),
   template: document.querySelector("#market-card-template"),
+  traceList: document.querySelector("#trace-list"),
+  traceStats: document.querySelector("#trace-stats"),
 };
 
 function element(tag, className, text) {
@@ -35,15 +37,35 @@ function svgElement(tag, attributes = {}) {
   return value;
 }
 
-function safeUrl(value) {
+function safeUrl(value, allowReddit = false) {
   try {
     const parsed = new URL(value);
     if (!["http:", "https:"].includes(parsed.protocol)) return null;
-    if (parsed.hostname === "reddit.com" || parsed.hostname.endsWith(".reddit.com")) return null;
+    const isReddit = parsed.hostname === "reddit.com" || parsed.hostname.endsWith(".reddit.com");
+    if (isReddit && (!allowReddit || !parsed.pathname.includes("/comments/"))) return null;
     return parsed.href;
   } catch {
     return null;
   }
+}
+
+function renderRedditSources(container, market) {
+  container.replaceChildren();
+  const threads = (market.reddit_threads || []).filter((thread) => safeUrl(thread.url, true));
+  if (!threads.length) {
+    container.append(element("p", "", "No public Reddit permalink is available for this market."));
+    return;
+  }
+  threads.forEach((thread) => {
+    const link = element("a", "reddit-source-item");
+    link.href = safeUrl(thread.url, true);
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.append(element("span", "reddit-mark", "r/"));
+    link.append(element("strong", "", thread.subreddit || "Reddit discussion"));
+    link.append(element("span", "source-arrow", "Original thread ↗"));
+    container.append(link);
+  });
 }
 
 function formatProbability(value) {
@@ -213,6 +235,7 @@ function renderMarketCard(market) {
   }
 
   renderEvidence(card.querySelector(".evidence-list"), market);
+  renderRedditSources(card.querySelector(".reddit-source-list"), market);
   card.querySelector(".yes-rule").textContent = market.rules?.yes || "Not specified.";
   card.querySelector(".no-rule").textContent = market.rules?.no || "Not specified.";
   card.querySelector(".cancellation-rule").textContent = market.rules?.cancellation || "Not specified.";
@@ -309,6 +332,93 @@ function renderSummary(data) {
   document.querySelector("#coverage-meter").style.width = `${Math.max(0, Math.min(100, coverage * 100))}%`;
   document.querySelector("#last-updated").textContent = `Public export generated ${formatTimestamp(data.generated_at).replace("Updated ", "")}`;
   document.querySelector("#site-disclaimer").textContent = data.site.disclaimer;
+}
+
+function humanize(value) {
+  return String(value || "")
+    .replaceAll("_", " ")
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+function renderScoreGroup(label, evaluation) {
+  const group = element("section", "trace-score-group");
+  const heading = element("div", "trace-score-heading");
+  heading.append(element("strong", "", label));
+  heading.append(element("span", "", `${evaluation.total}/100`));
+  group.append(heading);
+  const scores = element("dl", "trace-score-grid");
+  Object.entries(evaluation.scores || {}).forEach(([name, score]) => {
+    const row = element("div");
+    row.append(element("dt", "", humanize(name)));
+    row.append(element("dd", "", String(score)));
+    scores.append(row);
+  });
+  group.append(scores);
+  return group;
+}
+
+function renderEvaluationTrace(data) {
+  const trace = data.evaluation_trace;
+  ["seeds", "accepted", "rejected", "quarantined"].forEach((name) => {
+    const target = nodes.traceStats.querySelector(`[data-trace-stat="${name}"]`);
+    target.textContent = String(trace.summary?.[name] || 0);
+  });
+
+  const cards = trace.records.map((record) => {
+    const card = element("article", "trace-card");
+    const top = element("div", "trace-card-top");
+    top.append(element("span", `trace-disposition ${record.disposition}`, humanize(record.disposition)));
+    top.append(element("span", "trace-time", formatTimestamp(record.evaluated_at).replace("Updated ", "")));
+    card.append(top);
+
+    const seed = record.seed_evaluation;
+    const final = record.final_evaluation;
+    card.append(element(
+      "h3",
+      "trace-question",
+      record.market_question || seed?.event_thesis || seed?.forecastable_event || `Seed ${record.id}`,
+    ));
+    card.append(element(
+      "p",
+      "trace-rationale",
+      final?.rationale || seed?.rationale || "This seed did not pass import validation.",
+    ));
+
+    const meta = element("div", "trace-meta");
+    appendMeta(meta, "Stage", humanize(record.decision_stage));
+    appendMeta(meta, "Upvotes", Number(record.engagement?.max_upvotes || 0).toLocaleString());
+    appendMeta(meta, "Comments", Number(record.engagement?.total_comments || 0).toLocaleString());
+    if (seed) appendMeta(meta, "Seed score", `${seed.total}/100`);
+    if (final) appendMeta(meta, "Final score", `${final.total}/100`);
+    card.append(meta);
+
+    const failures = [...new Set([...(record.failure_codes || []), ...(seed?.hard_fail_codes || []), ...(final?.reason_codes || [])])];
+    if (failures.length) {
+      const codes = element("div", "trace-failures");
+      failures.forEach((code) => codes.append(element("span", "", humanize(code))));
+      card.append(codes);
+    }
+
+    const details = element("details", "trace-details");
+    details.append(element("summary", "", "Evaluation breakdown"));
+    const body = element("div", "trace-details-body");
+    if (seed) body.append(renderScoreGroup("Seed screen", seed));
+    if (final) body.append(renderScoreGroup("Market review", final));
+    const source = element("section", "trace-source");
+    source.append(element("h4", "", "Original Reddit seed"));
+    source.append(element("p", "source-boundary", "Discovery provenance only; never used to resolve a market."));
+    const sourceList = element("div", "reddit-source-list");
+    renderRedditSources(sourceList, record);
+    source.append(sourceList);
+    body.append(source);
+    details.append(body);
+    card.append(details);
+    return card;
+  });
+  nodes.traceList.replaceChildren(...cards);
+  if (!cards.length) {
+    nodes.traceList.append(element("p", "trace-empty", "No seed evaluations have been published yet."));
+  }
 }
 
 function brierDescription(score) {
@@ -413,7 +523,8 @@ function bindFilters() {
 }
 
 function validatePayload(data) {
-  if (!data || data.schema_version !== 1 || !Array.isArray(data.markets) || !Array.isArray(data.topics)) {
+  if (!data || data.schema_version !== 1 || !Array.isArray(data.markets) || !Array.isArray(data.topics)
+    || !data.evaluation_trace || !Array.isArray(data.evaluation_trace.records)) {
     throw new Error("Unsupported public data format");
   }
   return data;
@@ -442,6 +553,7 @@ async function start() {
     populateTopics(state.data);
     renderSummary(state.data);
     renderMarkets();
+    renderEvaluationTrace(state.data);
     renderCalibration(state.data);
   } catch (error) {
     renderError(error);
