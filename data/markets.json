@@ -43,11 +43,97 @@
         "decision_stage": "seed_screen",
         "disposition": "rejected",
         "engagement": {
+          "max_upvotes": 0,
+          "thread_count": 1,
+          "total_comments": 0
+        },
+        "evaluated_at": "2026-08-09T15:52:49.684055+00:00",
+        "failure_codes": [
+          "INSUFFICIENT_DISCOVERY_EVIDENCE"
+        ],
+        "final_evaluation": null,
+        "id": "0c53b196870f07b9",
+        "market_question": null,
+        "reddit_threads": [
+          {
+            "subreddit": "science",
+            "url": "https://www.reddit.com/r/science/comments/1vis8va/removed/"
+          }
+        ],
+        "seed_evaluation": {
+          "event_thesis": "The search result led to a removed submission with no recoverable public topic suitable for evaluation.",
+          "forecastable_event": "",
+          "hard_fail_codes": [
+            "INSUFFICIENT_DISCOVERY_EVIDENCE"
+          ],
+          "promoted": false,
+          "rationale": "The visible search result did not supply enough thread-level information to identify an event or establish independent verification.",
+          "scores": {
+            "cross_community_breadth": 0,
+            "forecastable_next_event": 0,
+            "freshness": 8,
+            "novelty": 0,
+            "passion_and_disagreement": 0,
+            "public_relevance": 0,
+            "reddit_velocity": 0,
+            "resolution_source_availability": 0
+          },
+          "total": 8
+        }
+      },
+      {
+        "decision_stage": "seed_screen",
+        "disposition": "rejected",
+        "engagement": {
+          "max_upvotes": 8,
+          "thread_count": 1,
+          "total_comments": 0
+        },
+        "evaluated_at": "2026-08-09T15:52:49.680990+00:00",
+        "failure_codes": [
+          "NO_FORECASTABLE_EVENT",
+          "AMBIGUOUS_RULE"
+        ],
+        "final_evaluation": null,
+        "id": "22705a52b51e5f92",
+        "market_question": null,
+        "reddit_threads": [
+          {
+            "subreddit": "economics",
+            "url": "https://www.reddit.com/r/Economics/comments/1vi1ph7/americans_got_their_biggest_raises_in_40_years/"
+          }
+        ],
+        "seed_evaluation": {
+          "event_thesis": "A current economic data story prompted a visible policy and living-cost debate.",
+          "forecastable_event": "",
+          "hard_fail_codes": [
+            "NO_FORECASTABLE_EVENT",
+            "AMBIGUOUS_RULE"
+          ],
+          "promoted": false,
+          "rationale": "The indexed result concerns retrospective wage and inflation interpretation, not a defined future binary event with an authoritative decision record.",
+          "scores": {
+            "cross_community_breadth": 1,
+            "forecastable_next_event": 0,
+            "freshness": 7,
+            "novelty": 1,
+            "passion_and_disagreement": 8,
+            "public_relevance": 12,
+            "reddit_velocity": 3,
+            "resolution_source_availability": 0
+          },
+          "total": 32
+        }
+      },
+      {
+        "decision_stage": "seed_screen",
+        "disposition": "rejected",
+        "engagement": {
           "max_upvotes": 284,
           "thread_count": 1,
           "total_comments": 0
         },
-        "evaluated_at": "2026-08-08T20:57:08.376187+00:00",
+        "evaluated_at": "2026-08-09T07:38:35.929350+00:00",
         "failure_codes": [
           "NO_FORECASTABLE_EVENT",
           "AMBIGUOUS_RULE"
@@ -91,7 +177,7 @@
           "thread_count": 1,
           "total_comments": 0
         },
-        "evaluated_at": "2026-08-08T20:57:08.374442+00:00",
+        "evaluated_at": "2026-08-09T07:38:35.928199+00:00",
         "failure_codes": [
           "OUTCOME_ALREADY_KNOWN",
           "NO_FORECASTABLE_EVENT"
@@ -135,7 +221,7 @@
           "thread_count": 1,
           "total_comments": 0
         },
-        "evaluated_at": "2026-08-08T20:57:08.372381+00:00",
+        "evaluated_at": "2026-08-09T07:38:35.926808+00:00",
         "failure_codes": [],
         "final_evaluation": {
           "confidence": 0.92,
@@ -186,11 +272,11 @@
       "accepted": 1,
       "in_review": 0,
       "quarantined": 0,
-      "rejected": 2,
-      "seeds": 3
+      "rejected": 4,
+      "seeds": 5
     }
   },
-  "generated_at": "2026-08-08T21:04:37.324568+00:00",
+  "generated_at": "2026-08-09T18:02:29.559845+00:00",
   "markets": [
     {
       "audience_case": "A federal shutdown affects public services, employees, contractors, markets, and election-season politics, giving the outcome broad public relevance.",
@@ -238,26 +324,31 @@
         {
           "observed_at": "2026-08-08T20:45:00+00:00",
           "probability_yes": 0.93
+        },
+        {
+          "observed_at": "2026-08-09T17:07:19+00:00",
+          "probability_yes": 0.93
         }
       ],
       "id": "66f5df19118c7b57",
       "latest_forecast": {
         "factors_for_no": [
-          "The House still must act on the Senate measure or pass a reconciled alternative.",
-          "Policy riders or changes during the congressional recess could delay final enactment."
+          "The Senate measure still requires House approval after the August recess and presidential signature before it can avert the lapse under the market rule.",
+          "The chambers' funding approaches and policy provisions differ, so negotiations or a House rejection could still delay enactment past September 30."
         ],
         "factors_for_yes": [
-          "The Senate passed a stopgap measure 90-6, demonstrating broad bipartisan support.",
-          "The House has already advanced its own early stopgap proposal and has time to reconcile the versions before September 30."
+          "The Senate approved a stopgap funding measure 90-6 that would fund agencies through December 11, creating a concrete vehicle to cover October 1.",
+          "The House had already passed its own FY2027 continuing-resolution bill on July 21, showing that both chambers have acted to prevent a lapse rather than relying only on unfinished regular appropriations bills."
         ],
-        "observed_at": "2026-08-08T20:45:00+00:00",
+        "observed_at": "2026-08-09T17:07:19+00:00",
         "probability_yes": 0.93,
-        "rationale": "Broad bipartisan Senate passage and existing House action make a shutdown unlikely, but required House and presidential steps remain incomplete.",
+        "rationale": "A shutdown is the historical baseline risk when no funding law is enacted, but this cycle has an unusually early, bipartisan Senate-passed stopgap plus prior House passage of a continuing-resolution vehicle. That makes enactment before October 1 substantially more likely than not, while the remaining House and presidential steps keep a meaningful tail risk. The estimate stays at the prior 0.93 because the latest evidence confirms the same post-Senate-passage state rather than adding a completed House vote or new blockage.",
         "source_urls": [
           "https://apnews.com/article/government-funding-shutdown-cr-a50b86875105a299498b846184a3736d",
-          "https://appropriations.house.gov/news/press-releases/committee-takes-proactive-step-prevent-partisan-shutdown-protect-full-year"
+          "https://cloud.house.gov/positions/making-continuing-appropriations-for-fiscal-year-2027-and-for-other-purposes",
+          "https://www.axios.com/2026/08/08/senate-government-funding-shutdown-stopgap"
         ],
-        "uncertainty_note": "The exact legislative vehicle and House amendment path remain unsettled; a narrow House margin leaves some procedural risk."
+        "uncertainty_note": "The decisive House vote, any amendments, and presidential action remain future and can change after the recess; current reporting does not establish a binding House vote count for the Senate-passed text."
       },
       "outcome": null,
       "quality_score": 90,
@@ -280,7 +371,7 @@
         "no": "Resolves No if OMB directs, or OPM records, that one or more federal agencies began orderly shutdown operations because of a lapse in appropriations at any time from 12:00 AM through 11:59 PM America/New_York on October 1, 2026.",
         "yes": "Resolves Yes if neither OMB nor OPM records that one or more federal agencies began orderly shutdown operations because of a lapse in appropriations at any time from 12:00 AM through 11:59 PM America/New_York on October 1, 2026."
       },
-      "status": "open",
+      "status": "monitoring",
       "timezone": "America/New_York",
       "topic": "Politics & policy"
     }
